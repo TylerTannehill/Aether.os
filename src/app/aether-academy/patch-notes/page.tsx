@@ -32,11 +32,59 @@ export default function PatchNotesPage() {
           <p className="text-sm uppercase tracking-[0.2em] text-violet-300">
             Current Public Version
           </p>
-          <p className="mt-1 text-xl font-semibold text-white">Aether v1.10</p>
+          <p className="mt-1 text-xl font-semibold text-white">Aether v1.11</p>
           <p className="mt-1 text-slate-300">Live</p>
         </div>
 
         <details className="group mt-7 overflow-hidden rounded-2xl border border-violet-400/20 bg-[#10233e]/75 shadow-xl shadow-black/20 lg:rounded-xl" open>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 transition hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden lg:gap-3 lg:p-4">
+            <div>
+              <p className="text-sm uppercase tracking-[0.2em] text-violet-300">December 1, 2026</p>
+              <h2 className="mt-1 text-2xl font-semibold text-white">Aether v1.11 — Personal Launch &amp; Mobile Expansion</h2>
+              <p className="mt-1 text-sm text-slate-400">Aether Personal launches for browsers, Aether Social arrives in both app stores, and the ecosystem shifts toward user experience refinement.</p>
+            </div>
+            <span className="shrink-0 text-2xl text-violet-300 transition-transform duration-200 group-open:rotate-180">↓</span>
+          </summary>
+          <div className="border-t border-white/10 p-5 md:p-6 lg:p-5">
+            <p className="text-sm leading-7 text-slate-300">Version 1.11 marks the public release of Aether Personal, the capstone product of the Aether ecosystem, alongside the official mobile release of Aether Social. With these milestones achieved, Team Aether is placing an increased emphasis on refining the user experience across all of its platforms.</p>
+            <div className="mt-6 space-y-6 text-sm leading-6 text-slate-300">
+              <section>
+                <h3 className="text-xl font-semibold text-white">Aether Personal — Public Browser Release</h3>
+                <ul className="mt-3 space-y-1.5">
+                  <li>✓ Officially launched Aether Personal for web browsers.</li>
+                  <li>✓ Introduced personal goal management, progress tracking, and Notes to Self.</li>
+                  <li>✓ Introduced AI-powered conversations designed to help individuals reflect, plan, and work toward their goals.</li>
+                  <li>✓ Established optional connections across the Aether ecosystem to provide relevant personal context.</li>
+                </ul>
+              </section>
+              <section>
+                <h3 className="text-xl font-semibold text-white">Aether Social — Public Mobile Release</h3>
+                <ul className="mt-3 space-y-1.5">
+                  <li>✓ Aether Social is officially available on the Apple App Store.</li>
+                  <li>✓ Aether Social is officially available on Google Play.</li>
+                  <li>✓ Expanded public access to the Aether Social community through iOS and Android devices.</li>
+                </ul>
+              </section>
+              <section>
+                <h3 className="text-xl font-semibold text-white">Aether Ecosystem — User Experience Commitment</h3>
+                <p className="mt-3">As the ecosystem matures, Team Aether is committed to improving usability, performance, reliability, navigation, and interface consistency across Political, Business, Social, Personal, and Academy.</p>
+                <p className="mt-3">Our focus is not simply on adding more functionality, but on making existing functionality easier and more intuitive to use.</p>
+              </section>
+              <section>
+                <h3 className="text-xl font-semibold text-white">In Development — Aether Personal Mobile</h3>
+                <p className="mt-3">Development is underway on the Aether Personal mobile application, bringing the Personal experience closer to the everyday lives of its users.</p>
+                <p className="mt-3 rounded-xl border border-amber-300/20 bg-amber-300/5 p-3 text-slate-300"><span className="font-semibold text-white">Distribution status:</span> The browser experience is currently live. Mobile availability will be announced as development progresses.</p>
+              </section>
+            </div>
+            <div className="mt-7 border-t border-white/10 pt-5">
+              <p className="font-semibold text-white">The ecosystem is here. The experience continues to evolve.</p>
+              <p className="mt-4 font-semibold text-white">Clarity. Focus. Execution.</p>
+              <p className="mt-1 text-slate-400">— Team Aether</p>
+            </div>
+          </div>
+        </details>
+
+        <details className="group mt-7 overflow-hidden rounded-2xl border border-violet-400/20 bg-[#10233e]/75 shadow-xl shadow-black/20 lg:rounded-xl">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 transition hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden lg:gap-3 lg:p-4">
             <div>
               <p className="text-sm uppercase tracking-[0.2em] text-violet-300">October 23, 2026</p>

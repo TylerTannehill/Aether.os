@@ -42,6 +42,7 @@ export async function middleware(request: NextRequest) {
     '/aether-academy/training-videos',
     '/aether-academy/business-academy',
     '/aether-academy/social-academy',
+    '/aether-academy/personal-academy',
     '/aether-academy/business-training-videos',
     '/aether-academy/social-training-videos',
     '/aether-academy/articles',

@@ -32,6 +32,64 @@ export default function BlogPage() {
         <details className="group mt-10 rounded-2xl border border-white/10 bg-[#10233e]/75 shadow-xl shadow-black/20 lg:mt-7 lg:rounded-xl">
           <summary className="cursor-pointer list-none px-10 py-7 text-lg font-semibold text-white [&::-webkit-details-marker]:hidden lg:px-7 lg:py-5 lg:text-base">
             <span className="flex items-center justify-between gap-4 lg:gap-3">
+              <span>December 1st 2026 - Note from Team Aether</span>
+              <span aria-hidden="true" className="text-violet-300 transition group-open:rotate-180">⌄</span>
+            </span>
+          </summary>
+          <div className="border-t border-white/10 px-10 pb-10 pt-8 lg:px-7 lg:pb-7 lg:pt-6">
+            <div className="space-y-6 text-slate-300 leading-8 lg:space-y-4 lg:text-sm lg:leading-6">
+              <h1 className="text-5xl font-bold text-white lg:text-4xl">Three Months In — Bringing It All Together</h1>
+              <p>Three months ago, we launched a political campaign operating system.</p>
+              <p>Two months ago, we were learning how to introduce it to the world.</p>
+              <p>One month ago, we wrote about how that single product had turned into an entire ecosystem.</p>
+              <p>And somewhere in November, the final piece of that vision became real.</p>
+              <h2 className="pt-6 text-3xl font-semibold text-white lg:pt-4 lg:text-2xl">Introducing Aether Personal</h2>
+              <p className="text-xl font-semibold text-white lg:text-lg">Our capstone product, Aether Personal, is officially live.</p>
+              <p>When we started building Aether, we were focused on helping campaign workers make sense of the information, responsibilities, and decisions that filled their days.</p>
+              <p>Business brought that same philosophy into the workplace. Social brought it into the way people connect. Academy made knowledge about our ecosystem more accessible.</p>
+              <p>Personal brings the focus back to the individual.</p>
+              <p>Life rarely fits neatly into a single category. We have professional responsibilities, personal ambitions, relationships, and goals that sometimes get lost somewhere between everything else demanding our attention.</p>
+              <p>With Aether Personal, we wanted to create a place where people could reflect on what matters to them, establish goals, track their progress, and have conversations with an AI assistant that can draw on relevant context from the parts of Aether they choose to connect.</p>
+              <p>We don't expect technology to have all the answers. And we certainly don't believe that software should decide what a successful life looks like for someone else.</p>
+              <p>But we do believe technology can help people find a little more clarity in their lives, focus on the things they want to accomplish, and take meaningful steps toward achieving their own goals.</p>
+              <p>We're genuinely excited to see how people use Personal, what they discover about themselves along the way, and how their experiences help us make it better.</p>
+              <h2 className="pt-6 text-3xl font-semibold text-white lg:pt-4 lg:text-2xl">Apparently, Marketing Is Still Hard</h2>
+              <p>For anyone following our monthly updates, you may have noticed a recurring theme.</p>
+              <p>Marketing is hard.</p>
+              <p>We checked again in November. Still hard.</p>
+              <p>That doesn't mean we haven't made progress. We've improved parts of our marketing process, we're moving faster, and we're getting better at turning what we learn into action.</p>
+              <p>But building awareness from scratch takes time. Reaching the right people, finding the right message, and earning enough of someone's attention to show them what we've built remain some of our biggest challenges.</p>
+              <p>And now we're doing that across an entire ecosystem rather than a single product.</p>
+              <p>We're proud of what we've built, but being proud of a product and knowing how to introduce it to the world are still two very different things.</p>
+              <p>We're getting better at the second one. We still have a long way to go.</p>
+              <h2 className="pt-6 text-3xl font-semibold text-white lg:pt-4 lg:text-2xl">Aether Social Goes Mobile</h2>
+              <p>November brought another milestone worth celebrating.</p>
+              <p className="text-xl font-semibold text-white lg:text-lg">Aether Social is officially available on both the Apple App Store and Google Play.</p>
+              <p>Social is about people, and making it available through the devices people already carry with them every day is an important step toward building the community we envision.</p>
+              <p>Of course, getting an app into both stores and building a community around it are two entirely different accomplishments.</p>
+              <p>We've accomplished the first. Now we get to work on the second.</p>
+              <h2 className="pt-6 text-3xl font-semibold text-white lg:pt-4 lg:text-2xl">From Building to Growing</h2>
+              <p>As we enter December, we're in a different place than we were ninety days ago.</p>
+              <p>Political, Business, Social, Academy, and now Personal represent different pieces of a shared vision: technology that helps people make sense of complexity rather than adding to it.</p>
+              <p>That doesn't mean the work is finished. There will always be improvements to make, lessons to learn, and ideas worth exploring.</p>
+              <p>But with the capstone now in place, we want to spend more of our energy helping people discover what we've built, understand how it might fit into their lives, and tell us where we can do better.</p>
+              <p>Three months ago, we were three people getting breakfast and celebrating the launch of our first product.</p>
+              <p>Today, we're still three people figuring out how to build a company. We just have a considerably larger ecosystem to introduce to the world.</p>
+              <p>To everyone who has taken the time to explore Aether, follow our progress, or simply read one of these updates, thank you.</p>
+              <p>We're looking forward to seeing what people do with what we've built.</p>
+              <div className="rounded-2xl border border-violet-400/20 bg-gradient-to-r from-violet-400/10 to-transparent p-6 lg:rounded-xl lg:p-[18px]">
+                <p className="text-2xl font-black text-white lg:text-xl">Three months down.</p>
+                <p className="mt-3 text-xl font-semibold text-white lg:text-lg">The ecosystem is here. Now let's see where it takes us.</p>
+                <p className="mt-4 text-xl font-semibold text-white lg:mt-3 lg:text-lg">Clarity. Focus. Execution.</p>
+              </div>
+              <p className="font-semibold text-white">— Team Aether</p>
+            </div>
+          </div>
+        </details>
+
+        <details className="group mt-10 rounded-2xl border border-white/10 bg-[#10233e]/75 shadow-xl shadow-black/20 lg:mt-7 lg:rounded-xl">
+          <summary className="cursor-pointer list-none px-10 py-7 text-lg font-semibold text-white [&::-webkit-details-marker]:hidden lg:px-7 lg:py-5 lg:text-base">
+            <span className="flex items-center justify-between gap-4 lg:gap-3">
               <span>November 1st 2026 - Note from Team Aether</span>
               <span aria-hidden="true" className="text-violet-300 transition group-open:rotate-180">⌄</span>
             </span>
