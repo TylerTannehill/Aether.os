@@ -58,7 +58,7 @@ export default function HomePage() {
     const nextClicks = infographicClicks + 1;
     if (nextClicks >= 3) {
       setInfographicClicks(0);
-      router.push("/personal-public");
+      router.push("/aad-public");
       return;
     }
     setInfographicClicks(nextClicks);
