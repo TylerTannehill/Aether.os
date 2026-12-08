@@ -19,6 +19,7 @@ export async function middleware(request: NextRequest) {
     '/login-personal',
     '/login-aad',
     '/aad-public',
+    '/ifetchu-preview',
     '/aad-public/aad-sales',
     '/login-social/employer-login',
     '/login-social/ad-purchasing',
