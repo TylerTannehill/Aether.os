@@ -164,9 +164,91 @@ async function handleSocialReport(request: NextRequest, body: SocialReportReques
   return NextResponse.json({ success: true, message: "Report sent to Aether Social support." });
 }
 
+async function handleIFetchURide(body: Record<string, unknown>) {
+  const field = (key: string, max: number) => {
+    const value = body[key];
+    return typeof value === "string" && value.trim().length <= max
+      ? value.trim() : "";
+  };
+  const name = field("name", 150);
+  const email = field("email", 254);
+  const phone = field("phone", 50);
+  const service = field("service", 80);
+  const pickup = field("pickup", 300);
+  const destination = field("destination", 300);
+  const date = field("date", 10);
+  const time = field("time", 5);
+  const passengers = field("passengers", 1);
+  const message = field("message", 2000);
+  if (!name || !/^[^\s@<>;,]+@[^\s@<>;,]+\.[^\s@<>;,]+$/.test(email) ||
+      /[\r\n]/.test(email) || !phone || !pickup || !destination ||
+      !["Airport Transfers", "Private Transportation", "Long-Distance Travel"].includes(service) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time) ||
+      !["1", "2", "3", "4"].includes(passengers) ||
+      (body.message != null && (typeof body.message !== "string" || body.message.length > 2000))) {
+    return jsonError("Please provide valid ride request details.", 400);
+  }
+  const parsedDate = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
+    return jsonError("Please provide a valid pickup date.", 400);
+  }
+  if (!process.env.CONTACT_EMAIL || !process.env.SMTP_USER) {
+    return jsonError("Ride requests are temporarily unavailable.", 503);
+  }
+  const result = await transporter.sendMail({
+    from: `"iFetchU Website" <${process.env.SMTP_USER}>`,
+    to: process.env.CONTACT_EMAIL,
+    replyTo: email,
+    subject: "New Ride Request",
+    text: [
+      "iFetchU — New Ride Request", "",
+      `Name: ${name}`, `Email: ${email}`, `Phone: ${phone}`, "",
+      `Service: ${service}`, `Pickup: ${pickup}`, `Destination: ${destination}`,
+      `Pickup date: ${date}`, `Pickup time (local): ${time}`,
+      `Passengers: ${passengers}`, "", "Additional details:", message || "None", "",
+      "This is a ride request, not a confirmed reservation.",
+    ].join("\n"),
+  });
+  if (!result.accepted?.length) return jsonError("Unable to deliver ride request.", 502);
+  return NextResponse.json({ success: true, message: "Ride request received." });
+}
+
+async function handleBusinessInquiry(body: Record<string, unknown>, subject: string) {
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
+  if (!name || name.length > 150 || email.length > 254 ||
+      !/^[^\s@<>;,]+@[^\s@<>;,]+\.[^\s@<>;,]+$/.test(email) ||
+      phone.length > 50 || !message || message.length > 4000) {
+    return jsonError("Please provide valid contact details and a message.", 400);
+  }
+  if (!process.env.CONTACT_EMAIL || !process.env.SMTP_USER) {
+    return jsonError("Requests are temporarily unavailable.", 503);
+  }
+  const result = await transporter.sendMail({
+    from: `"Aether Website" <${process.env.SMTP_USER}>`,
+    to: process.env.CONTACT_EMAIL,
+    replyTo: email,
+    subject,
+    text: [subject, "", `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "N/A"}`, "", message].join("\n"),
+  });
+  if (!result.accepted?.length) return jsonError("Unable to deliver request.", 502);
+  return NextResponse.json({ success: true, message: "Request received." });
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as Partial<ContactRequest | SocialReportRequest>;
+    if ((body as { type?: string })?.type === "ifetchu") {
+      return await handleIFetchURide(body as unknown as Record<string, unknown>);
+    }
+    const businessType = (body as { type?: string })?.type;
+    if (businessType === "lanaiwaterbgone" || businessType === "burberry") {
+      return await handleBusinessInquiry(body as unknown as Record<string, unknown>,
+        businessType === "lanaiwaterbgone" ? "Lanai Request" : "Burberry Request");
+    }
     if (body?.type === "social_report") {
       return await handleSocialReport(request, body as SocialReportRequest);
     }
