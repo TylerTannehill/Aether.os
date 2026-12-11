@@ -47,7 +47,7 @@ export default function AfterDarkSalesPage() {
             <div className="grid items-center gap-4 text-center md:grid-cols-[auto_minmax(0,1fr)_auto] md:text-left">
               <div>
                 <p className="text-[10px] font-bold tracking-[0.16em] text-[#b96868]">AFTER DARK MEMBERSHIP</p>
-                <div className="mt-1 whitespace-nowrap"><span className="text-4xl font-black text-white">$2.99</span><span className="ml-2 text-xs text-[#aaaaaa]">/ month</span></div>
+                <div className="mt-1 whitespace-nowrap"><span className="text-4xl font-black text-white">$9.99</span><span className="ml-2 text-xs text-[#aaaaaa]">/ month</span></div>
               </div>
               <div className="md:border-l md:border-[#38282a] md:pl-4">
                 <p className="text-sm font-semibold">One membership. Four experiences. Endless mysteries.</p>

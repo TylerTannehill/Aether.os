@@ -131,6 +131,63 @@ export async function POST(request: Request) {
       return NextResponse.json({ context: "personal", profile: personalProfile });
     }
 
+    // After Dark has its own private product identity and public user number.
+    // Do not modify existing product or organization selection cookies.
+    if (body?.context === "aad") {
+      if (!adminClient) {
+        return NextResponse.json(
+          { error: "After Dark account provisioning is unavailable" },
+          { status: 503 }
+        );
+      }
+
+      const { data: existing, error: lookupError } = await adminClient
+        .from("aad_profiles")
+        .select("id, user_number")
+        .eq("auth_user_id", authenticatedUser.id)
+        .maybeSingle();
+
+      if (lookupError) {
+        return NextResponse.json(
+          { error: "Unable to load After Dark identity" },
+          { status: 500 }
+        );
+      }
+
+      if (existing) {
+        return NextResponse.json({ context: "aad", profile: existing });
+      }
+
+      const { error: insertError } = await adminClient
+        .from("aad_profiles")
+        .upsert(
+          { auth_user_id: authenticatedUser.id },
+          { onConflict: "auth_user_id", ignoreDuplicates: true }
+        );
+
+      if (insertError) {
+        return NextResponse.json(
+          { error: "Unable to provision After Dark identity" },
+          { status: 500 }
+        );
+      }
+
+      const { data: profile, error: profileError } = await adminClient
+        .from("aad_profiles")
+        .select("id, user_number")
+        .eq("auth_user_id", authenticatedUser.id)
+        .single();
+
+      if (profileError || !profile) {
+        return NextResponse.json(
+          { error: "Unable to load After Dark identity" },
+          { status: 500 }
+        );
+      }
+
+      return NextResponse.json({ context: "aad", profile });
+    }
+
     const normalizedCampaign = normalizeCampaign(body?.campaign);
     const requestedContext = body?.context === "employer" ? "employer" : "organization";
 
